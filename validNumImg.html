@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number and Image Validation</title>
+    <style>
+        .error { color: red; }
+        .success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Number and Image Validation</h2>
+
+<form onsubmit="return validateForm()">
+
+    Enter Number:<br>
+    <input type="text" id="number">
+    <div id="numberError" class="error"></div><br>
+
+    Select Image:<br>
+    <input type="file" id="image">
+    <div id="imageError" class="error"></div><br>
+
+    <input type="submit" value="Submit">
+
+</form>
+
+<br>
+<div id="successMessage" class="success"></div>
+
+<script>
+function validateForm() {
+
+    let valid = true;
+
+    let number = document.getElementById("number").value.trim();
+    let image = document.getElementById("image").value;
+
+    numberError.innerHTML = "";
+    imageError.innerHTML = "";
+    successMessage.innerHTML = "";
+
+    if (number === "" || !/^[0-9]+$/.test(number)) {
+        numberError.innerHTML = "Enter valid number";
+        valid = false;
+    }
+
+    if (image === "") {
+        imageError.innerHTML = "Select an image";
+        valid = false;
+    } 
+    else if (!/(\.jpg|\.jpeg|\.png)$/i.test(image)) {
+        imageError.innerHTML = "Only jpg, jpeg, png allowed";
+        valid = false;
+    }
+
+    if (valid) {
+        successMessage.innerHTML = "Successfully Submitted!";
+        document.getElementById("number").value = "";
+        document.getElementById("image").value = "";
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>

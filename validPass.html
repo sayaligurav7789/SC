@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Validation</title>
+    <style>
+        .error { color: red; }
+        .success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Password Validation</h2>
+
+<form onsubmit="return validatePassword()">
+
+    Enter Password:<br>
+    <input type="password" id="password">
+    <div id="error" class="error"></div><br>
+
+    <input type="submit" value="Submit">
+
+</form>
+
+<br>
+<div id="successMessage" class="success"></div>
+
+<script>
+function validatePassword() {
+
+    let password = document.getElementById("password").value.trim();
+
+    error.innerHTML = "";
+    successMessage.innerHTML = "";
+
+    if (password === "") {
+        error.innerHTML = "Password must not be empty.";
+        return false;
+    }
+
+    if (password.length < 6){
+        error.innerHTML = "Minimum 6 characters required.";
+        return false;
+    }
+
+    successMessage.innerHTML = "Successfully Submitted!";
+    document.getElementById("password").value = "";
+
+    return false;
+}
+</script>
+
+</body>
+</html>

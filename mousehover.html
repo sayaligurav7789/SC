@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="text">Hover over me</p>
+    <p id="msg" style="display:none; color: rgb(63, 114, 181);">
+    Welcome! This text is shown on hover 
+    </p>
+
+    <script>
+    const text = document.getElementById("text");
+    const msg = document.getElementById("msg");
+
+    text.addEventListener("mouseover", () => {
+        msg.style.display = "block";
+    });
+
+    text.addEventListener("mouseout", () => {
+        msg.style.display = "none";
+    });
+    </script>
+
+</body>
+</html>

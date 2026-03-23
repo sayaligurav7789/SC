@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bank Account</title>
+  <style>
+    body{
+      font-family:Segoe UI,Roboto,Arial;
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#08235e;
+      color: white;
+    }
+    .card{border:1px solid #ddd;padding:20px;border-radius:8px;max-width:540px;width:90%;box-shadow:0 4px 10px rgba(0,0,0,0.04);text-align:center}
+    label{display:block;margin-top:12px;text-align:center}
+    input[type="number"], input[type="text"]{width:160px}
+    .row{display:flex;gap:8px;align-items:center;margin-top:8px;justify-content:center}
+    #message{margin-top:12px;color:#b33}
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Bank Account Demo</h1>
+    <hr>
+    <h2>Create Account</h2>
+    <label>Account Holder Name
+      <input id="name" type="text" placeholder="Sayali Gurav">
+    </label>
+    <label>Account Number
+      <input id="number" type="text" placeholder="123456789">
+    </label>
+    <label>Initial Balance
+      <input id="initial" type="number" step="0.01" value="0">
+    </label>
+    <div class="row">
+      <button id="createBtn">Create Account</button>
+    </div>
+
+    <hr>
+
+    <h2>Account</h2>
+    <div id="accountDetails">No account created yet.</div>
+
+    <div style="margin-top:12px">
+      <label>Deposit Amount
+        <input id="depositAmt" type="number" step="0.01" value="0">
+      </label>
+      <div class="row">
+        <button id="depositBtn">Deposit</button>
+      </div>
+
+      <label>Withdraw Amount
+        <input id="withdrawAmt" type="number" step="0.01" value="0">
+      </label>
+      <div class="row">
+        <button id="withdrawBtn">Withdraw</button>
+      </div>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script src="bank.js"></script>
+</body>
+</html>
